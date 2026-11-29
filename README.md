@@ -17,7 +17,9 @@
 </div>
 
 > [!WARNING]
-> **State: very early beta.** Right now this is mostly a walking simulator through your own Skyrim files (Helgen `MQ101` test ground), with rough/partial menus, scripts, and AI. See [How it was made](#how-it-was-made) for accessibility notes, AI limitations, and why New Vegas is currently the main focus.
+> **State: very early beta — unoptimised, heavy on your PC, and even heavier with Blueprints.** Right now this is mostly a walking simulator through your own Skyrim files (Helgen `MQ101` test ground), with rough/partial menus, scripts, and AI. There is **no optimization yet**: with UE5 Lumen hardware ray tracing, it is very heavy on CPU, GPU, RAM, and VRAM (lower-spec PCs will struggle).
+> **Even heavier with Blueprints:** DovahKin converts and runs Skyrim scripts as Unreal **Blueprints by default** (which builds thousands of script Blueprints on first run and adds extra runtime overhead). To skip Blueprint generation and run the lighter C++ script VM instead, set `DK_MAKE=0` and `DK_SCRIPTS=vm` before running `Edit.bat play`.
+> **Tested on:** AMD Ryzen 7 9800X3D · AMD Radeon RX 7900 XTX (24 GB) · 64 GB RAM. See [How it was made](#how-it-was-made) for accessibility notes, AI limitations, and why New Vegas is currently the main focus.
 
 > [!IMPORTANT]
 > **No game content is in this repo, and none is shipped.** DovahKin is a game reader. It opens your own copy of Skyrim Special Edition (archives, plugins, models, skeletons, scripts, menus) while the game runs in Unreal, and builds the world from them — the Skyrim engine is not running, so you need your own installed copy of the game. Also see our active sister repo: **[DovaSins-NewVegas](https://github.com/DovaSinS/DovaSins-NewVegas)**.
@@ -48,6 +50,8 @@
 | Visual Studio (C++ game tools) | Builds the C++ module | visualstudio.microsoft.com |
 | Skyrim Special Edition (tested on 1.6.1170) | Your own game files (read at runtime) | Steam |
 
+**Performance & Blueprints note:** This build is unoptimised and uses heavy CPU, GPU (Lumen hardware ray tracing), RAM, and VRAM — and **running scripts as Unreal Blueprints (the default) makes load times and runtime overhead significantly heavier**. Use `DK_MAKE=0` and `DK_SCRIPTS=vm` to run the lighter C++ script VM instead. **Author's test PC:** AMD Ryzen 7 9800X3D · AMD Radeon RX 7900 XTX (24 GB VRAM) · 64 GB RAM.
+
 ### 2. Setup and launch
 
 1. Install **Unreal Engine 5.9**, **Visual Studio** (with the **Game development with C++** workload), and **Skyrim Special Edition**.
@@ -58,6 +62,10 @@
 :: Only needed if Unreal or Skyrim are not in their default folders:
 set "UE_ROOT=C:\Program Files\Epic Games\UE_5.9"
 set "DK_GAME_DATA=C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data"
+
+:: Optional: skip heavy script Blueprint generation and use the lighter C++ script VM instead:
+:: set "DK_MAKE=0"
+:: set "DK_SCRIPTS=vm"
 
 :: Optional overrides:
 :: set "DK_LOAD_ORDER=C:\path\to\Plugins.txt"

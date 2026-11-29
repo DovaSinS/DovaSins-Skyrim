@@ -1,0 +1,8 @@
+{
+  "version": "4.1.2",
+  "engine": "5.8",
+  "source": "https://gpuopen.com/learn/ue-fsr/",
+  "archive": "UE-FSR-4_1_2.zip",
+  "plugin_folder": "Mods/UE5Settings/Plugins/FSR",
+  "file_count": 508
+}

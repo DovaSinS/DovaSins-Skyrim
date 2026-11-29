@@ -1,0 +1,16 @@
+# Unreal's own build files and caches: made again by Edit.bat.
+Binaries/
+Intermediate/
+DerivedDataCache/
+Saved/
+.vs/
+*.sln
+# Content: only our own looks and UI pictures (no game data). Content/DovahKin/Scripts = script Blueprints that Edit.bat makes from your own game's scripts (made again when missing or changed; never in git).
+Content/*
+!Content/DovahKin/
+Content/DovahKin/*
+!Content/DovahKin/Looks/
+!Content/DovahKin/UI/
+# Not in git: the lab and the downloaded tools (big; copies of other people's files).
+test-data/
+tools/

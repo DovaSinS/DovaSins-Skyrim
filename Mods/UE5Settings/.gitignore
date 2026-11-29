@@ -1,0 +1,8 @@
+# Downloaded vendor/runtime payloads stay local; their upstream versions and manifests are retained.
+AMDNR/
+Plugins/FSR/
+Modules/
+Disabled/
+overrides.txt
+preferences.txt
+*.tmp

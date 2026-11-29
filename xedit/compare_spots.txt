@@ -1,0 +1,30 @@
+# Same-spot pictures, the real game (devbench) and ours: DK_COMPARE=<this file> (DovahWorld), then DumpRefs -Compare=Saved\Compare.
+# name  x y z (game units)  look-down-degrees  heading-degrees (clockwise from north)  hour  slide (1 = also +200 x / +200 y, for the ground repeat)
+# Spots must be inside the area the game has loaded round the player (start: outside the Riverwood inn door), unless they say go.
+# More words, any order: a weather (clear cloudy fog rain storm snow blizzard, or a WTHR editor ID; none = DK_WEATHER, else SkyrimClear);
+# go = far in the open world: the game travels there first (cow to its cell); an interior CELL editor ID (coordinates are that cell's own):
+# the game is coc'd there. After go / cell lines the newest save is loaded at the end. Put these lines last.
+road    22570 -44650 1800  89.4    0  14  1
+field   25000 -44100 1800  89.4    0  14  1
+street  22900 -44650  150  8     250  14  0
+square  21494 -44085   40  5     90  14  0
+road_am 22570 -44650 1800  89.4    0   8  0
+street_dusk  22900 -44650  150  8   250  19  0
+street_night 22900 -44650  150  8   250  23  0
+river   24096 -41248 1800  89.4    0  14  0
+river_eye    23500 -41700  500  20   50  14  0
+river_dusk   23500 -41700  500  20   50  19  0
+river_night  23500 -41700  500  20   50  23  0
+river_am     23500 -41700  500  20   50   7  0
+campfire_night 19458 -46952  30  20  180  23  0
+mountain     22570 -44650  600  -5  315  14  0
+street_cloudy 22900 -44650  150  8   250  14  0  cloudy
+street_rain  22900 -44650  150  8   250  14  0  rain
+street_snow  22900 -44650  150  8   250  14  0  snow
+street_fog   22900 -44650  150  8   250  14  0  fog
+river_storm  23500 -41700  500  20   50  14  0  storm
+whiterun_gate 19150 -7700 -3200  5.7    0  14  0  go
+inn_n   -265 -341  120  5.7    0  14  0  RiverwoodSleepingGiantInn
+inn_e   -265 -341  120  5.7   90  14  0  RiverwoodSleepingGiantInn
+cave_candles -7411 1082 693  5.7    0  14  0  BleakFallsBarrow01
+cave_door    -7411 1082 693  5.7  180  14  0  BleakFallsBarrow01
